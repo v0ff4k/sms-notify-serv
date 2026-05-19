@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Notification Service API",
+    "_postman_id": "d5f2e9bd-1f4f-4b5b-a0e0-7f1ce45c6d31",
+    "description": "Postman collection for testing the notification service API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Send SMS Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "notifications",
+            "send"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channel\": \"sms\",\n  \"message\": \"Your code is 1234\",\n  \"recipient_ids\": [\"user-1\"],\n  \"priority\": \"high\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Send Email Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/notifications/send",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "notifications",
+            "send"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channel\": \"email\",\n  \"message\": \"Welcome to the service\",\n  \"recipient_ids\": [\"user@example.com\"],\n  \"priority\": \"normal\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Notification Statuses",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/notifications/{{recipient_id}}?status=sent",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "notifications",
+            "{{recipient_id}}"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "sent"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "recipient_id",
+      "value": "user-1"
+    }
+  ]
+}
